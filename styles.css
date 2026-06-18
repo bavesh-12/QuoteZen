@@ -1,0 +1,196 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #1a1520;
+  --surface: #261f2e;
+  --surface2: #322a3d;
+  --accent: #c9a0dc;
+  --accent2: #e8b4f8;
+  --text: #f5f0f8;
+  --text-muted: #a89bb5;
+  --radius: 20px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(201, 160, 220, 0.1) 0%, transparent 55%),
+                    radial-gradient(ellipse at 80% 80%, rgba(232, 180, 248, 0.05) 0%, transparent 50%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.app { width: 100%; max-width: 600px; }
+
+.header { text-align: center; margin-bottom: 2rem; }
+.zen-icon { font-size: 2.5rem; margin-bottom: 0.5rem; opacity: 0.8; }
+.header h1 { font-size: 2.25rem; font-weight: 700; }
+.accent { color: var(--accent); font-style: italic; font-family: 'Lora', serif; }
+.tagline { color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem; }
+
+.quote-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.quote-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 1rem;
+  left: 1.5rem;
+  font-family: 'Lora', serif;
+  font-size: 5rem;
+  color: var(--accent);
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.hidden { display: none !important; }
+
+.quote-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(38, 31, 46, 0.85);
+  border-radius: var(--radius);
+  z-index: 10;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--surface2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.quote-text {
+  font-family: 'Lora', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  flex: 1;
+  transition: opacity 0.3s;
+}
+
+.quote-text.fade { opacity: 0; }
+
+.quote-author {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.quote-meta {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.quote-category, .quote-source {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+
+.quote-category { background: rgba(201, 160, 220, 0.15); color: var(--accent); }
+.quote-source { background: var(--surface2); color: var(--text-muted); }
+
+.filter-row {
+  margin-bottom: 1.25rem;
+}
+
+.filter-row label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.filter-row select {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  flex: 1;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent), #b07cc8);
+  color: var(--bg);
+}
+
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(201, 160, 220, 0.35); }
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  animation: toastIn 0.3s ease;
+  z-index: 100;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
